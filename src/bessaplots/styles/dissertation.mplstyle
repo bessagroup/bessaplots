@@ -30,11 +30,18 @@ grid.linewidth : 0.5
 lines.linewidth : 1.
 
 # === Font sizes (matching 10pt scrbook body) ===
-font.size : 10              # base fallback
+# Primary text 10 pt (\normalsize), secondary text 9 pt (\small).
+# Matplotlib has no size setting for annotations: ax.text and ax.annotate
+# use font.size. So font.size is the annotation size, and every other text
+# element has an explicit size below.
+font.size : 9               # annotations (ax.text, ax.annotate)
 font.family : serif
 axes.labelsize : 10
 axes.titlesize : 10
+figure.titlesize : 10       # fig.suptitle (default 'large' of font.size)
+figure.labelsize : 10       # fig.supxlabel, fig.supylabel
 legend.fontsize : 9
+legend.title_fontsize : 9   # default None: uses font.size
 
 # === Legend ===
 legend.frameon : False
